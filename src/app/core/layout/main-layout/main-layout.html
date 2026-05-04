@@ -1,0 +1,17 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
+  <app-header
+    [sidebarOpen]="sidebarOpen()"
+    (toggleSidebar)="toggleSidebar()"
+    (toggleNav)="toggleNav()"
+    (closeNav)="closeNav()"
+  />
+
+  <!-- Main content pushed below 2-row header -->
+  <div class="flex flex-col flex-1 pt-16 lg:pt-32 transition-all duration-300">
+    <main class="flex-1 p-4 md:p-6 max-w-screen-xl w-full mx-auto">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

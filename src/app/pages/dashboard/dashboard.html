@@ -1,0 +1,40 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">Welcome back! Here's what's happening today.</p>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    @for (stat of stats; track stat.label) {
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">{{ stat.label }}</p>
+          <span class="w-2.5 h-2.5 rounded-full {{ stat.color }}"></span>
+        </div>
+        <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">{{ stat.value }}</p>
+        <p class="text-xs mt-1" [class.text-green-600]="stat.positive" [class.text-red-500]="!stat.positive">
+          {{ stat.change }}
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Quick actions -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+    <h2 class="font-semibold text-gray-700 dark:text-gray-200 mb-4">Quick Actions</h2>
+    <div class="flex flex-wrap gap-3">
+      <a routerLink="/tasks"
+        class="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        New Task
+      </a>
+      <a routerLink="/projects"
+        class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+        View Projects
+      </a>
+    </div>
+  </div>
+</div>
